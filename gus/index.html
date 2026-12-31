@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8fc">
+    <title>GitHub User Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <a class="brand" href="#" aria-label="GitHub User Search home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .71 2.63.5 3.27.38.1-.73.39-1.23.71-1.52-2.48-.28-5.09-1.24-5.09-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.27-2.61 5.21-5.1 5.49.4.35.76 1.02.76 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+            </svg>
+          </span>
+          <span>dev<span class="brand-accent">finder</span></span>
+        </a>
+        <span class="header-note"><span class="live-dot"></span> GitHub directory</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> DISCOVER DEVELOPERS</p>
+        <h1 id="page-title">Find your next<br><span>favorite developer.</span></h1>
+        <p class="hero-copy">Search GitHub profiles and explore the projects people are building.</p>
+
+        <form class="search-form" id="search-form" novalidate>
+          <label class="visually-hidden" for="username-input">GitHub username</label>
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.5 4.5"></path>
+            </svg>
+          </span>
+          <input
+            id="username-input"
+            name="username"
+            type="search"
+            placeholder="Try “octocat”"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-describedby="search-message"
+          >
+          <button class="search-button" id="search-button" type="submit">
+            <span>Search</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m-5-5 5 5-5 5"></path>
+            </svg>
+          </button>
+        </form>
+        <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
+        <p class="search-hint">Search by GitHub username <span>·</span> No sign-in required</p>
+      </section>
+
+      <section class="results" id="results" aria-live="polite" aria-busy="false">
+        <div class="status-panel" id="status-panel" hidden></div>
+        <div class="profile-card" id="profile-card" hidden></div>
+        <section class="repositories-section" id="repositories-section" aria-labelledby="repositories-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">WHAT THEY’RE WORKING ON</p>
+              <h2 id="repositories-title">Latest repositories</h2>
+            </div>
+            <span class="repo-count" id="repo-count"></span>
+          </div>
+          <div class="repo-grid" id="repo-list"></div>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>Made for curious minds.</span>
+        <span class="footer-mark">Powered by the GitHub API <span aria-hidden="true">↗</span></span>
+      </footer>
+    </main>
+  </body>
+</html>
